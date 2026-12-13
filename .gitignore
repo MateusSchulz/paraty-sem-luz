@@ -48,3 +48,4 @@ example
 !.env.example
 supabase/.temp/
 supabase/.branches/
+public/maplibre/
