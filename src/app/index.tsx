@@ -20,7 +20,7 @@ const LEGENDA = [
 ];
 
 export default function MapaScreen() {
-  const { status, erro, atualizadoEm, recarregar } = useStatus();
+  const { status, erro, recarregar } = useStatus();
   const [selecionado, setSelecionado] = useState<number | null>(null);
   const [local, setLocal] = useState<Localizacao | undefined>();
   const [avisoLocal, setAvisoLocal] = useState<string | null>(null);
@@ -56,7 +56,17 @@ export default function MapaScreen() {
 
       <SafeAreaView edges={['top']} style={styles.topo} pointerEvents="box-none">
         <View style={styles.cartao}>
-          <Text style={styles.titulo}>Paraty sem luz</Text>
+          <View style={styles.cabecalho}>
+            <View style={styles.tituloLinha}>
+              <Text style={styles.titulo}>Paraty sem luz</Text>
+              {dados.modo === 'simulado' && <Text style={styles.selo}>teste</Text>}
+            </View>
+            <Link href="/configuracoes" asChild>
+              <Pressable accessibilityLabel="Configurações" hitSlop={10} style={styles.engrenagem}>
+                <Text style={styles.textoEngrenagem}>⚙︎</Text>
+              </Pressable>
+            </Link>
+          </View>
           <Text style={styles.resumo}>
             {resumo.semLuz} bairros com falta · {resumo.protocolos} protocolos abertos
           </Text>
@@ -68,19 +78,18 @@ export default function MapaScreen() {
               </View>
             ))}
           </View>
-          <Pressable style={styles.botaoLocal} onPress={ondeEstou}>
-            <Text style={styles.textoLocal}>📍 Relatar no meu bairro</Text>
-          </Pressable>
+          <View style={styles.acoes}>
+            <Pressable style={styles.botaoLocal} onPress={ondeEstou}>
+              <Text style={styles.textoLocal}>📍 Relatar no meu bairro</Text>
+            </Pressable>
+            <Link href="/relatorio" asChild>
+              <Pressable style={styles.botaoRelatorio} accessibilityLabel="Relatório para a Câmara">
+                <Text style={styles.textoRelatorio}>Relatório</Text>
+              </Pressable>
+            </Link>
+          </View>
           {avisoLocal && <Text style={styles.aviso}>{avisoLocal}</Text>}
           {erro && <Text style={styles.erro}>{erro}</Text>}
-          <View style={styles.links}>
-            <Link href="/relatorio" style={styles.link}>Ver relatório</Link>
-            <Link href="/privacidade" style={styles.linkDiscreto}>Privacidade</Link>
-          </View>
-          <Text style={styles.rodape}>
-            {dados.modo === 'simulado' ? 'Dados simulados · ' : ''}
-            {atualizadoEm ? `atualizado ${atualizadoEm.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}` : 'carregando…'}
-          </Text>
         </View>
       </SafeAreaView>
 
@@ -105,18 +114,28 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start', maxWidth: 380,
     shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 8, elevation: 4,
   },
+  cabecalho: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  tituloLinha: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   titulo: { fontSize: 18, fontWeight: '700', color: '#1F3A5F' },
+  selo: {
+    fontSize: 10, fontWeight: '700', color: '#5B6773', backgroundColor: '#EEF1F4',
+    borderRadius: 4, paddingHorizontal: 5, paddingVertical: 1, textTransform: 'uppercase',
+  },
+  engrenagem: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  textoEngrenagem: { fontSize: 20, color: '#5B6773' },
   resumo: { fontSize: 13, color: '#333' },
   legenda: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   item: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   bolinha: { width: 10, height: 10, borderRadius: 5 },
   textoLegenda: { fontSize: 12, color: '#333' },
-  botaoLocal: { backgroundColor: '#1F3A5F', borderRadius: 8, paddingVertical: 10, alignItems: 'center', marginTop: 2 },
+  acoes: { flexDirection: 'row', gap: 8, marginTop: 4 },
+  botaoLocal: { flex: 1, backgroundColor: '#1F3A5F', borderRadius: 8, paddingVertical: 11, alignItems: 'center' },
   textoLocal: { color: '#fff', fontWeight: '700' },
+  botaoRelatorio: {
+    borderRadius: 8, paddingVertical: 11, paddingHorizontal: 14, alignItems: 'center',
+    borderWidth: 1.5, borderColor: '#1F3A5F',
+  },
+  textoRelatorio: { color: '#1F3A5F', fontWeight: '700' },
   aviso: { fontSize: 12, color: '#B7791F' },
   erro: { fontSize: 12, color: '#D64545' },
-  rodape: { fontSize: 11, color: '#666' },
-  links: { flexDirection: 'row', gap: 16, alignItems: 'center' },
-  link: { color: '#1F3A5F', fontWeight: '700', fontSize: 14, paddingVertical: 6 },
-  linkDiscreto: { color: '#5B6773', fontSize: 13, paddingVertical: 6 },
 });

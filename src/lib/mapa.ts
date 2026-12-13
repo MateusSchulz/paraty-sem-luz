@@ -9,6 +9,7 @@ export const ESTILO_MAPA = 'https://tiles.openfreemap.org/styles/liberty';
 /** Estilo mínimo, sem rede: usado quando o mapa base não carrega. */
 export const ESTILO_RESERVA = {
   version: 8 as const,
+  glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
   sources: {},
   layers: [{ id: 'fundo', type: 'background' as const, paint: { 'background-color': '#DCE8F2' } }],
 };
@@ -22,3 +23,14 @@ export const CORES_STATUS = {
   vermelho: '#D64545',
 } as const;
 export type CorStatus = keyof typeof CORES_STATUS;
+
+/** Nome dos bairros sempre visível (pedido do Schulz, 13/12). */
+export const LAYOUT_ROTULOS = {
+  'text-field': ['get', 'nome'],
+  'text-font': ['Noto Sans Regular'],
+  'text-size': ['interpolate', ['linear'], ['zoom'], 9, 9, 12, 13, 14, 15],
+  'text-max-width': 7,
+  'text-allow-overlap': true,
+  'text-ignore-placement': true,
+} as const;
+export const PAINT_ROTULOS = { 'text-color': '#1F3A5F', 'text-halo-color': '#ffffff', 'text-halo-width': 1.5 } as const;

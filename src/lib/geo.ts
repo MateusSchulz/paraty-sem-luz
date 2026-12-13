@@ -45,3 +45,36 @@ export function bairrosColoridos(status: Map<number, StatusBairro>): GeoJSON.Fea
     }),
   };
 }
+
+/** Pontos para o nome de cada bairro: centro de área do maior pedaço do bairro. */
+export const ROTULOS_BAIRROS: GeoJSON.FeatureCollection = {
+  type: 'FeatureCollection',
+  features: BAIRROS_GEOJSON.features.map((f, i) => {
+    const anel = poligonos(f.geometry)
+      .map((p) => p[0])
+      .sort((a, b) => Math.abs(areaAnel(b)) - Math.abs(areaAnel(a)))[0];
+    return {
+      type: 'Feature',
+      geometry: { type: 'Point', coordinates: centroAnel(anel) },
+      properties: { id: BAIRROS_LOCAIS[i].id, nome: f.properties?.nome },
+    };
+  }),
+};
+
+function areaAnel(anel: Anel) {
+  let a = 0;
+  for (let i = 0, j = anel.length - 1; i < anel.length; j = i++) a += anel[j][0] * anel[i][1] - anel[i][0] * anel[j][1];
+  return a / 2;
+}
+
+function centroAnel(anel: Anel): number[] {
+  const a = areaAnel(anel);
+  let cx = 0;
+  let cy = 0;
+  for (let i = 0, j = anel.length - 1; i < anel.length; j = i++) {
+    const k = anel[j][0] * anel[i][1] - anel[i][0] * anel[j][1];
+    cx += (anel[j][0] + anel[i][0]) * k;
+    cy += (anel[j][1] + anel[i][1]) * k;
+  }
+  return [cx / (6 * a), cy / (6 * a)];
+}

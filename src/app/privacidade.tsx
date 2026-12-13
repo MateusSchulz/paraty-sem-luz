@@ -48,7 +48,7 @@ export default function PrivacidadeScreen() {
         </View>
       ))}
       <Text style={styles.data}>Versão de 13 de dezembro de 2026.</Text>
-      <Link href="/" style={styles.voltar}>Voltar ao mapa</Link>
+      <Link href="/configuracoes" style={styles.voltar}>Voltar</Link>
     </ScrollView>
   );
 }

@@ -3,7 +3,8 @@ import * as maplibregl from 'maplibre-gl';
 import { useEffect, useRef } from 'react';
 import { View } from 'react-native';
 
-import { CENTRO_PARATY, CONTORNO_MUNICIPIO, ESTILO_MAPA, ESTILO_RESERVA } from '@/lib/mapa';
+import { ROTULOS_BAIRROS } from '@/lib/geo';
+import { CENTRO_PARATY, CONTORNO_MUNICIPIO, ESTILO_MAPA, ESTILO_RESERVA, LAYOUT_ROTULOS, PAINT_ROTULOS } from '@/lib/mapa';
 
 import type { MapaParatyProps } from './mapa-paraty.types';
 
@@ -55,15 +56,16 @@ export function MapaParaty({ bairros, selecionado, onSelecionar }: MapaParatyPro
         filter: ['==', ['get', 'id'], ultimos.current.selecionado ?? -1],
         paint: { 'line-color': '#1F3A5F', 'line-width': 3 },
       });
-      map.addLayer({
-        id: 'bairros-nome', type: 'symbol', source: 'bairros', minzoom: 10.5,
-        layout: { 'text-field': ['get', 'nome'], 'text-size': 12 },
-        paint: { 'text-color': '#1F3A5F', 'text-halo-color': '#fff', 'text-halo-width': 1.5 },
-      });
       map.addSource('municipio', { type: 'geojson', data: CONTORNO_MUNICIPIO });
       map.addLayer({
         id: 'municipio-contorno', type: 'line', source: 'municipio',
         paint: { 'line-color': '#1F3A5F', 'line-width': 1.5 },
+      });
+      map.addSource('rotulos', { type: 'geojson', data: ROTULOS_BAIRROS });
+      map.addLayer({
+        id: 'bairros-nome', type: 'symbol', source: 'rotulos',
+        layout: LAYOUT_ROTULOS as unknown as maplibregl.SymbolLayerSpecification['layout'],
+        paint: PAINT_ROTULOS,
       });
       map.on('click', 'bairros-fill', (e) => {
         const id = e.features?.[0]?.properties?.id;

@@ -1,7 +1,8 @@
 import { Camera, GeoJSONSource, Layer, Map } from '@maplibre/maplibre-react-native';
 import { StyleSheet } from 'react-native';
 
-import { CENTRO_PARATY, CONTORNO_MUNICIPIO, ESTILO_MAPA } from '@/lib/mapa';
+import { ROTULOS_BAIRROS } from '@/lib/geo';
+import { CENTRO_PARATY, CONTORNO_MUNICIPIO, ESTILO_MAPA, LAYOUT_ROTULOS, PAINT_ROTULOS } from '@/lib/mapa';
 
 import type { MapaParatyProps } from './mapa-paraty.types';
 
@@ -28,6 +29,9 @@ export function MapaParaty({ bairros, selecionado, onSelecionar }: MapaParatyPro
       </GeoJSONSource>
       <GeoJSONSource id="municipio" data={CONTORNO_MUNICIPIO}>
         <Layer id="municipio-contorno" type="line" paint={{ 'line-color': '#1F3A5F', 'line-width': 1.5 }} />
+      </GeoJSONSource>
+      <GeoJSONSource id="rotulos" data={ROTULOS_BAIRROS}>
+        <Layer id="bairros-nome" type="symbol" layout={LAYOUT_ROTULOS as never} paint={PAINT_ROTULOS} />
       </GeoJSONSource>
     </Map>
   );
