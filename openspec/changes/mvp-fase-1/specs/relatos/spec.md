@@ -35,3 +35,21 @@ O sistema MUST recusar mais de 1 relato do mesmo usuário para o mesmo bairro em
 #### Scenario: Relatos repetidos
 - **WHEN** o usuário envia dois relatos no mesmo bairro com 30 segundos de diferença
 - **THEN** o segundo é recusado com uma mensagem explicando o motivo
+
+### Requirement: Relato sem internet
+O app SHALL guardar no aparelho o relato feito sem conexão e enviá-lo automaticamente quando a conexão voltar. O relato enviado depois MUST registrar a hora em que foi feito (`informado_em`); a cor do bairro continua usando a hora de chegada.
+
+#### Scenario: Relato offline
+- **WHEN** o usuário toca "Estou sem luz" sem internet
+- **THEN** o app avisa que o relato foi guardado e o envia quando a conexão voltar, com `informado_em` igual à hora do toque
+
+#### Scenario: Vários relatos offline no mesmo bairro
+- **WHEN** o usuário faz dois relatos offline no mesmo bairro
+- **THEN** só o último é enviado
+
+### Requirement: App abre sem internet
+O app web SHALL ser instalável (PWA) e abrir sem conexão, mostrando o último status salvo dos bairros e há quanto tempo ele foi obtido.
+
+#### Scenario: Abrir offline
+- **WHEN** o usuário abre o app instalado sem internet
+- **THEN** o mapa aparece com o último status salvo e o aviso "Sem conexão. Mostrando o mapa de há X"
