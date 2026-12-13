@@ -1,7 +1,7 @@
 import { armazenamento, uuid } from './armazenamento';
 import { BAIRROS_LOCAIS } from './bairros';
 import { calcularCores, type RelatoRegra } from './regra-cor';
-import { ErroDados, type Dados, type Protocolo, type StatusRelato } from './tipos';
+import { ErroDados, type Cor, type Dados, type PeriodoHistorico, type Protocolo, type StatusRelato } from './tipos';
 
 /**
  * Backend simulado (sem Supabase). Guarda tudo no navegador e já vem com
@@ -154,5 +154,41 @@ export function criarDadosSimulados(): Dados {
         };
       });
     },
+    async historico(bairroId: number, inicio: Date, fim: Date) {
+      await espera();
+      const e = carregar();
+      const atual = calcularCores(
+        [bairroId],
+        e.relatos,
+        e.protocolos.map((p) => ({ userId: p.userId, bairroId: p.bairroId, aberto: !p.resolvidoEm })),
+      )[0]?.cor ?? 'verde';
+      return historicoSimulado(bairroId, inicio.getTime(), Math.min(fim.getTime(), Date.now()), atual);
+    },
   };
+}
+
+/** Semana inventada, mas estável por bairro, terminando na cor atual. */
+function historicoSimulado(bairroId: number, ini: number, fim: number, atual: Cor): PeriodoHistorico[] {
+  let semente = bairroId * 9301 + 49297;
+  const aleatorio = () => ((semente = (semente * 9301 + 49297) % 233280) / 233280);
+  const Q = 15 * 60_000;
+  const passos = Math.max(0, Math.floor((fim - ini) / Q));
+  const cores: Cor[] = Array(passos).fill('verde');
+  const quedas = Math.floor(aleatorio() * 4);
+  for (let q = 0; q < quedas; q++) {
+    const inicio = Math.floor(aleatorio() * passos);
+    const duracao = 4 + Math.floor(aleatorio() * 80); // 1 h a 21 h
+    const cor: Cor = aleatorio() < 0.4 ? 'vermelho' : 'amarelo';
+    for (let i = inicio; i < Math.min(passos, inicio + duracao); i++) cores[i] = cor;
+  }
+  // Termina na cor de agora (a falta atual começa algumas horas antes).
+  if (atual !== 'verde') for (let i = Math.max(0, passos - 8 - Math.floor(aleatorio() * 40)); i < passos; i++) cores[i] = atual;
+  const periodos: PeriodoHistorico[] = [];
+  cores.forEach((cor, i) => {
+    const de = ini + i * Q;
+    const ultimo = periodos[periodos.length - 1];
+    if (ultimo && ultimo.cor === cor) ultimo.ate = new Date(de + Q).toISOString();
+    else periodos.push({ cor, de: new Date(de).toISOString(), ate: new Date(de + Q).toISOString() });
+  });
+  return periodos;
 }

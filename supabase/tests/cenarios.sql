@@ -42,3 +42,14 @@ select bairro_id,cor,protocolos_abertos from status_bairros() where bairro_id=4;
 select salvar_snapshot(); select count(*) snapshots from status_snapshots;
 -- relatório: 1 snapshot (15 min) por bairro já salvo acima
 select bairro_id, horas_com_falta, relatos from relatorio(now() - interval '7 days', now() + interval '1 minute') order by 1;
+-- histórico: 14h-18h amarelo, buraco 20h-21h vira "sem dados"
+insert into status_snapshots (bairro_id, capturado_em, cor, sem_luz, voltou, protocolos_abertos)
+select 3, t, case when t >= '2026-12-12 14:00+00' and t < '2026-12-12 18:00+00' then 'amarelo' else 'verde' end, 0, 0, 0
+from generate_series('2026-12-12 00:00+00'::timestamptz, '2026-12-12 23:45+00', '15 min') t
+where t < '2026-12-12 20:00+00' or t >= '2026-12-12 21:00+00';
+do $$ declare n int; a interval; begin
+  select count(*), max(ate - de) filter (where cor = 'amarelo') into n, a
+  from historico_bairro(3::smallint, '2026-12-12 00:00+00', '2026-12-13 00:00+00');
+  if n <> 4 or a <> interval '4 hours' then raise exception 'FALHOU: historico % periodos, amarelo %', n, a; end if;
+  raise notice 'historico ok';
+end $$;
