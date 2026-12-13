@@ -20,6 +20,5 @@ export const CORES_STATUS = {
   verde: '#2E9E5B',
   amarelo: '#F2B705',
   vermelho: '#D64545',
-  cinza: '#9AA0A6',
 } as const;
 export type CorStatus = keyof typeof CORES_STATUS;

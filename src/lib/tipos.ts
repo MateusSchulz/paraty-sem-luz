@@ -1,4 +1,4 @@
-export type Cor = 'verde' | 'amarelo' | 'vermelho' | 'cinza';
+export type Cor = 'verde' | 'amarelo' | 'vermelho';
 export type StatusRelato = 'sem_luz' | 'voltou';
 
 export interface Bairro {

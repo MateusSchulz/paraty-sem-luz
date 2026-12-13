@@ -40,7 +40,7 @@ export function bairrosColoridos(status: Map<number, StatusBairro>): GeoJSON.Fea
     type: 'FeatureCollection',
     features: BAIRROS_GEOJSON.features.map((f, i) => {
       const id = BAIRROS_LOCAIS[i].id;
-      const cor = status.get(id)?.cor ?? 'cinza';
+      const cor = status.get(id)?.cor ?? 'verde';
       return { ...f, id, properties: { ...f.properties, id, cor: CORES_STATUS[cor] } };
     }),
   };

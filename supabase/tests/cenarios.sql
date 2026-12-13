@@ -38,5 +38,5 @@ reset role;
 set role authenticated; select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000003',false);
 insert into protocolo_eventos(protocolo_id,tipo) values (1,'resolvido');
 reset role;
-select bairro_id,cor,protocolos_abertos from status_bairros() where bairro_id=4;
+select bairro_id,cor,protocolos_abertos from status_bairros() where bairro_id=4; -- esperado: verde (sem relatos ativos)
 select salvar_snapshot(); select count(*) snapshots from status_snapshots;

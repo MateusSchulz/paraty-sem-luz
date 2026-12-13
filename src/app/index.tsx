@@ -13,10 +13,9 @@ import type { Localizacao } from '@/lib/tipos';
 import { useStatus } from '@/lib/use-status';
 
 const LEGENDA = [
-  { cor: CORES_STATUS.verde, texto: 'Com luz' },
+  { cor: CORES_STATUS.verde, texto: 'Com luz ou sem relatos' },
   { cor: CORES_STATUS.amarelo, texto: 'Relatos de falta' },
   { cor: CORES_STATUS.vermelho, texto: 'Maioria sem luz' },
-  { cor: CORES_STATUS.cinza, texto: 'Sem dados' },
 ];
 
 export default function MapaScreen() {

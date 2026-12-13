@@ -10,7 +10,6 @@ const ROTULO = {
   vermelho: 'Maioria sem luz',
   amarelo: 'Há relatos de falta',
   verde: 'Com luz',
-  cinza: 'Sem relatos',
 } as const;
 
 interface Props {
@@ -74,7 +73,7 @@ export function PainelBairro({ bairro, status, local, onFechar, onMudou }: Props
       setMostrarForm(false);
     }, 'Protocolo cadastrado.');
 
-  const cor = status?.cor ?? 'cinza';
+  const cor = status?.cor ?? 'verde';
   const precisaConfirmar = meu?.status === 'sem_luz' && Date.now() - new Date(meu.em).getTime() > 24 * 3600_000;
 
   return (

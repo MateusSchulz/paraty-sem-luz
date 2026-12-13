@@ -12,10 +12,9 @@ Na zona rural de Paraty a luz cai com qualquer chuva ou vento e pode ficar dias 
 
 | Cor | Significado |
 |---|---|
-| 🟢 Verde | Moradores disseram que a luz voltou e não há relatos de falta |
+| 🟢 Verde | Sem relatos de falta (luz voltou ou ninguém relatou) |
 | 🟡 Amarelo | Há relatos de falta, mas sem maioria |
 | 🔴 Vermelho | Mais de 80% dos relatos são de falta, com pelo menos 3 pessoas |
-| ⚪ Cinza | Sem relatos |
 
 Regras completas em [`openspec/changes/mvp-fase-1/specs/status-bairros`](openspec/changes/mvp-fase-1/specs/status-bairros/spec.md).
 

@@ -22,8 +22,7 @@ Fora do MVP (fase 2): notificações push, telas de histórico e ranking por bai
 - `% sem luz = sem luz / (sem luz + voltou)`
 - **Vermelho**: > 80% sem luz **e** pelo menos 3 pessoas diferentes.
 - **Amarelo**: existe algum relato "sem luz" que não chega ao vermelho.
-- **Verde**: nenhum relato "sem luz" ativo, ou todos disseram que voltou.
-- Cinza: sem dados (opcional, para diferenciar de verde).
+- **Verde**: nenhum relato "sem luz" ativo, inclusive sem relatos (decisão do Schulz: não há cinza).
 
 O mínimo de 3 pessoas evita que um único relato pinte o bairro de vermelho.
 

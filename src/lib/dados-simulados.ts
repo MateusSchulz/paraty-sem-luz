@@ -5,7 +5,7 @@ import { ErroDados, type Dados, type Protocolo, type StatusRelato } from './tipo
 
 /**
  * Backend simulado (sem Supabase). Guarda tudo no navegador e já vem com
- * relatos de exemplo para o mapa não nascer cinza. Mesmo contrato do Supabase.
+ * relatos de exemplo para o mapa não nascer todo verde. Mesmo contrato do Supabase.
  */
 interface Estado {
   versao: 1;

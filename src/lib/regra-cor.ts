@@ -56,10 +56,9 @@ export function calcularCores(
     for (const p of prot) votos.set(p.userId, true);
     const semLuz = [...votos.values()].filter(Boolean).length;
     const voltou = votos.size - semLuz;
-    let cor: Cor = 'cinza';
+    let cor: Cor = 'verde';
     if (semLuz >= 3 && semLuz / (semLuz + voltou) > 0.8) cor = 'vermelho';
     else if (semLuz > 0) cor = 'amarelo';
-    else if (voltou > 0) cor = 'verde';
     return { bairroId, cor, semLuz, voltou, protocolosAbertos: prot.length };
   });
 }
