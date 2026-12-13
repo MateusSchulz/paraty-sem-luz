@@ -1,0 +1,39 @@
+\set ON_ERROR_STOP 1
+insert into bairros (slug,nome,zona,geom) values
+ ('a','A','rural', st_multi(st_makeenvelope(-44.8,-23.3,-44.7,-23.2,4326))),
+ ('b','B','rural', st_multi(st_makeenvelope(-44.7,-23.3,-44.6,-23.2,4326))),
+ ('c','C','rural', st_multi(st_makeenvelope(-44.6,-23.3,-44.5,-23.2,4326))),
+ ('d','D','rural', st_multi(st_makeenvelope(-44.5,-23.3,-44.4,-23.2,4326)));
+insert into auth.users select ('00000000-0000-0000-0000-00000000000'||i)::uuid from generate_series(1,9) i;
+-- A: 9 sem luz (3 dias atrás) + 1 voltou -> u1..u9 sem luz, usar u1..u9; vermelho
+insert into relatos(user_id,bairro_id,status,criado_em) select ('00000000-0000-0000-0000-00000000000'||i)::uuid,1,'sem_luz',now()-interval '3 days' from generate_series(1,9) i;
+-- B: 2 sem luz -> amarelo
+insert into relatos(user_id,bairro_id,status,criado_em) select ('00000000-0000-0000-0000-00000000000'||i)::uuid,2,'sem_luz',now()-interval '1 hour' from generate_series(1,2) i;
+-- C: u1 sem luz 73h atrás, u2 voltou 1h atrás -> u1 desconsiderado -> verde
+insert into relatos(user_id,bairro_id,status,criado_em) values ('00000000-0000-0000-0000-000000000001',3,'sem_luz',now()-interval '73 hours'),('00000000-0000-0000-0000-000000000002',3,'voltou',now()-interval '1 hour');
+-- D: protocolo aberto de u3 + voltou antigo (30h) de u4 -> amarelo, 1 protocolo
+insert into relatos(user_id,bairro_id,status,criado_em) values ('00000000-0000-0000-0000-000000000004',4,'voltou',now()-interval '30 hours');
+insert into protocolos(numero,user_id,bairro_id,aberto_em) values ('123456','00000000-0000-0000-0000-000000000003',4,now());
+select * from status_bairros() order by 1;
+-- imutabilidade
+do $$ begin update relatos set status='voltou' where id=1; raise exception 'FALHOU'; exception when others then raise notice 'imutavel ok: %', sqlerrm; end $$;
+-- limite 2 min
+do $$ begin insert into relatos(user_id,bairro_id,status) values ('00000000-0000-0000-0000-000000000005',2,'sem_luz');
+  insert into relatos(user_id,bairro_id,status) values ('00000000-0000-0000-0000-000000000005',2,'sem_luz'); raise exception 'FALHOU';
+exception when others then raise notice 'limite ok: %', sqlerrm; end $$;
+-- localização arredondada e dentro do bairro
+insert into relato_localizacoes(relato_id,ponto,precisao_m) values (1, st_setsrid(st_makepoint(-44.75123,-23.25678),4326), 12);
+select st_astext(ponto), dentro_do_bairro from relato_localizacoes;
+-- RLS como anon
+set role anon;
+select count(*) as anon_ve_localizacoes from relato_localizacoes;
+select count(*) as anon_ve_relatos from relatos;
+select * from protocolos_abertos_publico;
+select * from buscar_protocolo('123456');
+reset role;
+-- resolver protocolo como autor
+set role authenticated; select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000003',false);
+insert into protocolo_eventos(protocolo_id,tipo) values (1,'resolvido');
+reset role;
+select bairro_id,cor,protocolos_abertos from status_bairros() where bairro_id=4;
+select salvar_snapshot(); select count(*) snapshots from status_snapshots;
