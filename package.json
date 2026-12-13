@@ -33,7 +33,10 @@
   },
   "devDependencies": {
     "@fission-ai/openspec": "^2.4.1",
+    "@types/jest": "^30.0.0",
     "@types/react": "~19.3.0",
+    "jest": "^30.5.2",
+    "jest-expo": "~58.0.16",
     "typescript": "~6.0.3"
   },
   "scripts": {
@@ -45,7 +48,14 @@
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "spec:validate": "openspec validate --all --strict",
-    "postinstall": "node scripts/copiar-maplibre.mjs"
+    "postinstall": "node scripts/copiar-maplibre.mjs",
+    "test": "jest"
   },
-  "private": true
+  "private": true,
+  "jest": {
+    "preset": "jest-expo",
+    "testMatch": [
+      "<rootDir>/src/**/*.test.ts"
+    ]
+  }
 }
