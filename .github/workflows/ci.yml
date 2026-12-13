@@ -17,6 +17,7 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run spec:validate
+      - run: npm test --if-present -- --ci
 
   banco:
     runs-on: ubuntu-latest
