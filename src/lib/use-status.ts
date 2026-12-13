@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 
 import { armazenamento } from './armazenamento';
 import { dados } from './dados';
+import { enviarPendentes } from './fila-relatos';
 import { haQuanto } from './tempo';
 import type { StatusBairro } from './tipos';
 
@@ -18,6 +19,7 @@ export function useStatus() {
 
   const recarregar = useCallback(async () => {
     try {
+      await enviarPendentes();
       const lista = await dados.status();
       setStatus(new Map(lista.map((s) => [s.bairroId, s])));
       setAtualizadoEm(new Date());
@@ -37,7 +39,12 @@ export function useStatus() {
   useEffect(() => {
     recarregar();
     const t = setInterval(recarregar, INTERVALO_MS);
-    return () => clearInterval(t);
+    const w = globalThis as { addEventListener?: (e: string, f: () => void) => void; removeEventListener?: (e: string, f: () => void) => void };
+    w.addEventListener?.('online', recarregar);
+    return () => {
+      clearInterval(t);
+      w.removeEventListener?.('online', recarregar);
+    };
   }, [recarregar]);
 
   return { status, erro, atualizadoEm, recarregar };

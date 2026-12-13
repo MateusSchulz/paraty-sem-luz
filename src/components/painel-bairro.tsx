@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { dados } from '@/lib/dados';
+import { relatarOuGuardar } from '@/lib/fila-relatos';
 import { CORES_STATUS } from '@/lib/mapa';
 import { haQuanto } from '@/lib/tempo';
 import type { Bairro, Localizacao, Protocolo, StatusBairro, StatusRelato } from '@/lib/tipos';
@@ -61,8 +62,26 @@ export function PainelBairro({ bairro, status, local, onFechar, onMudou }: Props
     }
   };
 
-  const relatar = (s: StatusRelato) =>
-    executar(() => dados.relatar(bairro.id, s, local), s === 'sem_luz' ? 'Relato enviado. Obrigado!' : 'Que bom! Relato enviado.');
+  const relatar = async (s: StatusRelato) => {
+    setEnviando(true);
+    setAviso(null);
+    try {
+      const r = await relatarOuGuardar(bairro.id, s, local);
+      setAviso(
+        r === 'guardado'
+          ? 'Sem internet. Guardamos seu relato e enviamos assim que a conexão voltar.'
+          : s === 'sem_luz' ? 'Relato enviado. Obrigado!' : 'Que bom! Relato enviado.',
+      );
+      if (r === 'enviado') {
+        await carregar();
+        onMudou();
+      }
+    } catch (e) {
+      setAviso(e instanceof Error ? e.message : 'Não foi possível enviar.');
+    } finally {
+      setEnviando(false);
+    }
+  };
 
   const cadastrar = () =>
     executar(async () => {
