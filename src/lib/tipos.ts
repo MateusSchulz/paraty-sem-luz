@@ -32,6 +32,13 @@ export interface LinhaRelatorio {
   protocolosAbertos: number;
 }
 
+/** Período contínuo com a mesma cor (histórico do bairro). */
+export interface PeriodoHistorico {
+  cor: Cor;
+  de: string;
+  ate: string;
+}
+
 export interface Localizacao {
   lat: number;
   lon: number;
@@ -52,6 +59,7 @@ export interface Dados {
   meusProtocolos(): Promise<Protocolo[]>;
   resolverProtocolo(id: number): Promise<void>;
   relatorio(inicio: Date, fim: Date): Promise<LinhaRelatorio[]>;
+  historico(bairroId: number, inicio: Date, fim: Date): Promise<PeriodoHistorico[]>;
 }
 
 export class ErroDados extends Error {}

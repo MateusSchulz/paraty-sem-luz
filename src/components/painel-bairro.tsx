@@ -1,3 +1,4 @@
+import { Link } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
@@ -107,6 +108,9 @@ export function PainelBairro({ bairro, status, local, onFechar, onMudou }: Props
                 {ROTULO[cor]} · {status?.semLuz ?? 0} sem luz · {status?.voltou ?? 0} com luz
               </Text>
             </View>
+            <Link href={{ pathname: '/bairro/[slug]', params: { slug: bairro.slug } }} style={styles.historico}>
+              Ver histórico da semana ›
+            </Link>
           </View>
           <Pressable onPress={onFechar} hitSlop={12} accessibilityLabel="Fechar">
             <Text style={styles.fechar}>✕</Text>
@@ -189,6 +193,7 @@ const styles = StyleSheet.create({
   textoBotao: { color: '#fff', fontWeight: '700', fontSize: 16 },
   aviso: { fontSize: 13, color: '#1F3A5F' },
   secao: { fontSize: 15, fontWeight: '700', color: '#1F3A5F', marginTop: 6 },
+  historico: { color: '#1F3A5F', fontWeight: '600', fontSize: 13, marginTop: 6 },
   protocolo: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   numero: { fontFamily: 'monospace', fontSize: 14, color: '#222' },
   link: { color: '#2563EB', fontWeight: '600', fontSize: 14 },

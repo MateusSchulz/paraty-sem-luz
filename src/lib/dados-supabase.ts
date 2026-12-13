@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 
 import { BAIRROS_LOCAIS } from './bairros';
-import { ErroDados, type Dados, type StatusBairro } from './tipos';
+import { ErroDados, type Dados, type PeriodoHistorico, type StatusBairro } from './tipos';
 
 /** Backend real: Supabase, schema "paraty". Ativado quando há EXPO_PUBLIC_SUPABASE_URL. */
 export function criarDadosSupabase(url: string, chave: string): Dados {
@@ -94,6 +94,13 @@ export function criarDadosSupabase(url: string, chave: string): Dados {
         protocolosRegistrados: l.protocolos_registrados,
         protocolosAbertos: l.protocolos_abertos,
       }));
+    },
+    async historico(bairroId, inicio, fim) {
+      const { data, error } = await sb.rpc('historico_bairro', {
+        bairro: bairroId, inicio: inicio.toISOString(), fim: fim.toISOString(),
+      });
+      falhar(error);
+      return (data ?? []) as PeriodoHistorico[];
     },
   };
 }
