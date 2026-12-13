@@ -55,6 +55,10 @@ psql -d paraty -c "create role anon; create role authenticated" -f supabase/test
 psql -d paraty -f supabase/tests/cenarios.sql
 ```
 
+### Deploy do banco
+
+Migrations novas em `supabase/migrations` são aplicadas automaticamente no Supabase pelo GitHub Actions quando entram na `main` ([migrations.yml](.github/workflows/migrations.yml)). Em PRs, roda um dry-run. O CI ([ci.yml](.github/workflows/ci.yml)) checa tipos, specs e os cenários SQL num Postgres + PostGIS.
+
 ## Estrutura
 
 ```
