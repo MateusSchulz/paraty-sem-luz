@@ -36,7 +36,7 @@ O sistema SHALL contar cada protocolo Enel aberto como um relato "sem luz" ativo
 - **THEN** o bairro conta um "sem luz" para esse usuário
 
 ### Requirement: Cor do bairro
-O sistema SHALL pintar o bairro de vermelho quando mais de 80% dos relatos ativos forem "sem luz" e houver pelo menos 3 usuários distintos; de amarelo quando houver algum "sem luz" ativo sem atingir o vermelho; de verde quando não houver "sem luz" ativo e houver ao menos um "voltou" ativo; e de cinza quando não houver relatos ativos.
+O sistema SHALL pintar o bairro de vermelho quando mais de 80% dos relatos ativos forem "sem luz" e houver pelo menos 3 usuários distintos; de amarelo quando houver algum "sem luz" ativo sem atingir o vermelho; e de verde quando não houver "sem luz" ativo, inclusive quando não houver relatos.
 
 #### Scenario: Maioria sem luz
 - **WHEN** 9 de 10 usuários ativos do bairro relatam "sem luz"
@@ -50,9 +50,9 @@ O sistema SHALL pintar o bairro de vermelho quando mais de 80% dos relatos ativo
 - **WHEN** todos os relatos ativos do bairro são "voltou"
 - **THEN** o bairro fica verde
 
-#### Scenario: Sem dados
+#### Scenario: Sem relatos
 - **WHEN** o bairro não tem relatos ativos
-- **THEN** o bairro fica cinza
+- **THEN** o bairro fica verde
 
 ### Requirement: Atualização ao vivo
 O mapa SHALL refletir um novo relato em até 30 segundos para quem está com o mapa aberto, sem recarregar a página.

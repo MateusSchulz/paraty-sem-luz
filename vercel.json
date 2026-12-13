@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npx expo export --platform web",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "headers": [
+    { "source": "/maplibre/(.*)", "headers": [{ "key": "Content-Type", "value": "text/javascript" }] }
+  ]
+}
