@@ -56,7 +56,7 @@ export const ROTULOS_BAIRROS: GeoJSON.FeatureCollection = {
     return {
       type: 'Feature',
       geometry: { type: 'Point', coordinates: centroAnel(anel) },
-      properties: { id: BAIRROS_LOCAIS[i].id, nome: f.properties?.nome },
+      properties: { id: BAIRROS_LOCAIS[i].id, nome: f.properties?.nome, zona: f.properties?.zona },
     };
   }),
 };

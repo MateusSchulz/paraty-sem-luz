@@ -28,7 +28,13 @@ export type CorStatus = keyof typeof CORES_STATUS;
 export const LAYOUT_ROTULOS = {
   'text-field': ['get', 'nome'],
   'text-font': ['Noto Sans Regular'],
-  'text-size': ['interpolate', ['linear'], ['zoom'], 9, 9, 12, 13, 14, 15],
+  // Bairros urbanos ficam colados no centro: letra menor com o mapa afastado.
+  'text-size': [
+    'interpolate', ['linear'], ['zoom'],
+    9, ['case', ['==', ['get', 'zona'], 'urbana'], 6, 9],
+    12, ['case', ['==', ['get', 'zona'], 'urbana'], 11, 13],
+    13.5, 14,
+  ],
   'text-max-width': 7,
   'text-allow-overlap': true,
   'text-ignore-placement': true,
