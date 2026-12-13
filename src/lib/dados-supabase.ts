@@ -35,9 +35,9 @@ export function criarDadosSupabase(url: string, chave: string): Dados {
         }),
       );
     },
-    async relatar(bairroId, status, local) {
+    async relatar(bairroId, status, local, feitoEm) {
       await garantirSessao();
-      const { data, error } = await sb.from('relatos').insert({ bairro_id: bairroId, status }).select('id').single();
+      const { data, error } = await sb.from('relatos').insert({ bairro_id: bairroId, status, ...(feitoEm ? { informado_em: feitoEm } : {}) }).select('id').single();
       falhar(error);
       if (local && data) {
         await sb.from('relato_localizacoes').insert({

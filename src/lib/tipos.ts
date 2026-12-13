@@ -44,7 +44,7 @@ export interface Dados {
   usuarioId(): Promise<string>;
   bairros(): Promise<Bairro[]>;
   status(): Promise<StatusBairro[]>;
-  relatar(bairroId: number, status: StatusRelato, local?: Localizacao): Promise<void>;
+  relatar(bairroId: number, status: StatusRelato, local?: Localizacao, feitoEm?: string): Promise<void>;
   meuUltimoRelato(bairroId: number): Promise<{ status: StatusRelato; em: string } | null>;
   protocolosAbertos(bairroId?: number): Promise<Protocolo[]>;
   buscarProtocolo(numero: string): Promise<(Protocolo & { resolvido: boolean }) | null>;

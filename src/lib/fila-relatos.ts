@@ -47,7 +47,7 @@ export async function enviarPendentes(): Promise<number> {
   let enviados = 0;
   for (const p of fila) {
     try {
-      await dados.relatar(p.bairroId, p.status, p.local);
+      await dados.relatar(p.bairroId, p.status, p.local, p.feitoEm);
       enviados++;
     } catch (e) {
       if (ehFalhaDeRede(e)) restantes.push(p); // outros erros (ex.: limite de 2 min) descartam o relato
