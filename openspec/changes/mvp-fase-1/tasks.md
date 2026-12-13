@@ -21,25 +21,25 @@
 ## 4. App: mapa e relatos
 
 - [x] 4.1 Mapa web centrado em Paraty com o contorno do município; verificar em `npm run web`
-- [ ] 4.2 Pintar bairros pela cor de `status_bairros()` com legenda; verificar com dados de teste
-- [ ] 4.3 Login anônimo automático; verificar que o ID persiste após recarregar
-- [ ] 4.4 Tela de relato (sugestão por GPS, escolha manual, 2 toques); verificar envio e mensagem de limite
-- [ ] 4.5 Pergunta "Ainda sem luz?" após 24 h; verificar com relato de teste antigo
-- [ ] 4.6 Atualização do mapa a cada 20 s; verificar em duas abas
+- [x] 4.2 Pintar bairros pela cor de `status_bairros()` com legenda; verificar com dados de teste
+- [x] 4.3 Login anônimo automático; verificar que o ID persiste após recarregar
+- [x] 4.4 Tela de relato (sugestão por GPS, escolha manual, 2 toques); verificar envio e mensagem de limite
+- [x] 4.5 Pergunta "Ainda sem luz?" após 24 h; verificar com relato de teste antigo
+- [x] 4.6 Atualização do mapa a cada 20 s; verificar em duas abas
 
 ## 5. Protocolos
 
-- [ ] 5.1 Cadastro com aviso de duplicado; verificar cenários de `protocolos-enel`
-- [ ] 5.2 Lista por bairro e botão "resolvido"; verificar saída da lista
+- [x] 5.1 Cadastro com aviso de duplicado; verificar cenários de `protocolos-enel`
+- [x] 5.2 Lista por bairro e botão "resolvido"; verificar saída da lista
 
 ## 6. Relatório
 
-- [ ] 6.1 Página `/relatorio` com período na URL; verificar link compartilhado
-- [ ] 6.2 CSS de impressão para PDF; verificar impressão no navegador
+- [x] 6.1 Página `/relatorio` com período na URL; verificar link compartilhado
+- [x] 6.2 CSS de impressão para PDF; verificar impressão no navegador
 
 ## 7. Publicação web
 
-- [ ] 7.1 Política de privacidade (LGPD) em `/privacidade`; verificar link no rodapé
+- [x] 7.1 Política de privacidade (LGPD) em `/privacidade`; verificar link no rodapé
 - [ ] 7.2 Deploy na Vercel e DNS `paraty.mschulz.dev`; verificar HTTPS no domínio
 
 ## Workflow follow-up

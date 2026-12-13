@@ -83,5 +83,17 @@ export function criarDadosSupabase(url: string, chave: string): Dados {
       const { error } = await sb.from('protocolo_eventos').insert({ protocolo_id: id, tipo: 'resolvido' });
       falhar(error);
     },
+    async relatorio(inicio, fim) {
+      const { data, error } = await sb.rpc('relatorio', { inicio: inicio.toISOString(), fim: fim.toISOString() });
+      falhar(error);
+      return (data ?? []).map((l: Record<string, number>) => ({
+        bairroId: l.bairro_id,
+        horasComFalta: Number(l.horas_com_falta),
+        horasMaioriaSemLuz: Number(l.horas_maioria_sem_luz),
+        relatos: l.relatos,
+        protocolosRegistrados: l.protocolos_registrados,
+        protocolosAbertos: l.protocolos_abertos,
+      }));
+    },
   };
 }

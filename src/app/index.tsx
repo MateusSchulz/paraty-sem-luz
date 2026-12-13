@@ -1,4 +1,5 @@
 import * as Location from 'expo-location';
+import { Link } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -72,6 +73,10 @@ export default function MapaScreen() {
           </Pressable>
           {avisoLocal && <Text style={styles.aviso}>{avisoLocal}</Text>}
           {erro && <Text style={styles.erro}>{erro}</Text>}
+          <View style={styles.links}>
+            <Link href="/relatorio" style={styles.link}>Ver relatório</Link>
+            <Link href="/privacidade" style={styles.linkDiscreto}>Privacidade</Link>
+          </View>
           <Text style={styles.rodape}>
             {dados.modo === 'simulado' ? 'Dados simulados · ' : ''}
             {atualizadoEm ? `atualizado ${atualizadoEm.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}` : 'carregando…'}
@@ -110,5 +115,8 @@ const styles = StyleSheet.create({
   textoLocal: { color: '#fff', fontWeight: '700' },
   aviso: { fontSize: 12, color: '#B7791F' },
   erro: { fontSize: 12, color: '#D64545' },
-  rodape: { fontSize: 11, color: '#777' },
+  rodape: { fontSize: 11, color: '#666' },
+  links: { flexDirection: 'row', gap: 16, alignItems: 'center' },
+  link: { color: '#1F3A5F', fontWeight: '700', fontSize: 14, paddingVertical: 6 },
+  linkDiscreto: { color: '#5B6773', fontSize: 13, paddingVertical: 6 },
 });

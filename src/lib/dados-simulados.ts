@@ -126,5 +126,33 @@ export function criarDadosSimulados(): Dados {
       p.resolvidoEm = new Date().toISOString();
       armazenamento.gravar(CHAVE, e);
     },
+    async relatorio(inicio: Date, fim: Date) {
+      // Simulação: horas com falta = tempo desde o relato "sem luz" mais antigo
+      // ainda ativo (limitado ao período). Em produção vem dos snapshots.
+      await espera();
+      const e = carregar();
+      const ini = inicio.getTime();
+      const end = Math.min(fim.getTime(), Date.now());
+      const cores = calcularCores(
+        BAIRROS_LOCAIS.map((b) => b.id),
+        e.relatos,
+        e.protocolos.map((p) => ({ userId: p.userId, bairroId: p.bairroId, aberto: !p.resolvidoEm })),
+      );
+      return BAIRROS_LOCAIS.map((b) => {
+        const doBairro = e.relatos.filter((r) => r.bairroId === b.id && r.em >= ini && r.em < end);
+        const cor = cores.find((c) => c.bairroId === b.id)?.cor ?? 'verde';
+        const primeiro = Math.min(...doBairro.filter((r) => r.status === 'sem_luz').map((r) => r.em), end);
+        const horas = cor === 'verde' ? 0 : Math.round((end - Math.max(primeiro, ini)) / H);
+        const prot = e.protocolos.filter((p) => p.bairroId === b.id);
+        return {
+          bairroId: b.id,
+          horasComFalta: horas,
+          horasMaioriaSemLuz: cor === 'vermelho' ? horas : 0,
+          relatos: doBairro.length,
+          protocolosRegistrados: prot.filter((p) => new Date(p.abertoEm).getTime() >= ini).length,
+          protocolosAbertos: prot.filter((p) => !p.resolvidoEm).length,
+        };
+      });
+    },
   };
 }

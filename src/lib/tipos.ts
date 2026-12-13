@@ -23,6 +23,15 @@ export interface Protocolo {
   abertoEm: string; // ISO
 }
 
+export interface LinhaRelatorio {
+  bairroId: number;
+  horasComFalta: number;
+  horasMaioriaSemLuz: number;
+  relatos: number;
+  protocolosRegistrados: number;
+  protocolosAbertos: number;
+}
+
 export interface Localizacao {
   lat: number;
   lon: number;
@@ -42,6 +51,7 @@ export interface Dados {
   cadastrarProtocolo(numero: string, bairroId: number, abertoEm: string): Promise<void>;
   meusProtocolos(): Promise<Protocolo[]>;
   resolverProtocolo(id: number): Promise<void>;
+  relatorio(inicio: Date, fim: Date): Promise<LinhaRelatorio[]>;
 }
 
 export class ErroDados extends Error {}
