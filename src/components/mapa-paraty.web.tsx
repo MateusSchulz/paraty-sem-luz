@@ -9,7 +9,7 @@ import type { MapaParatyProps } from './mapa-paraty.types';
 
 // O Metro não resolve o worker do MapLibre (import.meta.url). Servimos os
 // arquivos copiados de node_modules em public/maplibre (scripts/copiar-maplibre.mjs).
-maplibregl.setWorkerUrl('/maplibre/maplibre-gl-worker.mjs');
+maplibregl.setWorkerUrl(`${process.env.EXPO_BASE_URL ?? ''}/maplibre/maplibre-gl-worker.mjs`);
 
 export function MapaParaty({ bairros, selecionado, onSelecionar }: MapaParatyProps) {
   const container = useRef<HTMLDivElement | null>(null);
