@@ -1,3 +1,4 @@
+import Head from 'expo-router/head';
 import * as Location from 'expo-location';
 import { Link } from 'expo-router';
 import { useMemo, useState } from 'react';
@@ -12,6 +13,8 @@ import { bairroNoPonto, bairrosColoridos } from '@/lib/geo';
 import { CORES_STATUS } from '@/lib/mapa';
 import type { Localizacao } from '@/lib/tipos';
 import { useStatus } from '@/lib/use-status';
+
+const ROTULO_COR = { verde: 'com luz ou sem relatos', amarelo: 'relatos de falta', vermelho: 'maioria sem luz' } as const;
 
 const LEGENDA = [
   { cor: CORES_STATUS.verde, texto: 'Com luz ou sem relatos' },
@@ -51,7 +54,8 @@ export default function MapaScreen() {
   };
 
   return (
-    <View style={styles.container}>
+    <View style={styles.container} role="main">
+      <Head><title>Paraty sem luz: mapa da falta de luz</title></Head>
       <MapaParaty bairros={geojson} selecionado={selecionado} onSelecionar={setSelecionado} />
 
       <SafeAreaView edges={['top']} style={styles.topo} pointerEvents="box-none">
@@ -93,6 +97,19 @@ export default function MapaScreen() {
         </View>
       </SafeAreaView>
 
+      {/* Alternativa ao mapa (canvas) para teclado e leitor de tela. */}
+      <View style={styles.soLeitor} role="list" accessibilityLabel="Bairros e situação da luz">
+        {BAIRROS_LOCAIS.map((b) => {
+          const c = status.get(b.id)?.cor ?? 'verde';
+          return (
+            <Pressable key={b.id} role="listitem" onPress={() => setSelecionado(b.id)}
+              accessibilityLabel={`${b.nome}: ${ROTULO_COR[c]}`}>
+              <Text>{b.nome}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+
       {bairro && (
         <PainelBairro
           bairro={bairro}
@@ -108,6 +125,7 @@ export default function MapaScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
+  soLeitor: { position: 'absolute', width: 1, height: 1, overflow: 'hidden', left: -10000 },
   topo: { position: 'absolute', top: 0, left: 0, right: 0, padding: 12 },
   cartao: {
     backgroundColor: 'rgba(255,255,255,0.96)', borderRadius: 12, padding: 12, gap: 6,

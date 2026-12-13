@@ -4,7 +4,7 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, 
 
 import { dados } from '@/lib/dados';
 import { relatarOuGuardar } from '@/lib/fila-relatos';
-import { CORES_STATUS } from '@/lib/mapa';
+import { CORES_BOTAO, CORES_STATUS } from '@/lib/mapa';
 import { haQuanto } from '@/lib/tempo';
 import type { Bairro, Localizacao, Protocolo, StatusBairro, StatusRelato } from '@/lib/tipos';
 
@@ -125,10 +125,10 @@ export function PainelBairro({ bairro, status, local, onFechar, onMudou }: Props
         )}
 
         <View style={styles.botoes}>
-          <Pressable disabled={enviando} style={[styles.botao, { backgroundColor: CORES_STATUS.vermelho }]} onPress={() => relatar('sem_luz')}>
+          <Pressable disabled={enviando} style={[styles.botao, { backgroundColor: CORES_BOTAO.vermelho }]} onPress={() => relatar('sem_luz')}>
             <Text style={styles.textoBotao}>{precisaConfirmar ? 'Ainda sem luz' : 'Estou sem luz'}</Text>
           </Pressable>
-          <Pressable disabled={enviando} style={[styles.botao, { backgroundColor: CORES_STATUS.verde }]} onPress={() => relatar('voltou')}>
+          <Pressable disabled={enviando} style={[styles.botao, { backgroundColor: CORES_BOTAO.verde }]} onPress={() => relatar('voltou')}>
             <Text style={styles.textoBotao}>A luz voltou</Text>
           </Pressable>
         </View>

@@ -1,3 +1,4 @@
+import Head from 'expo-router/head';
 import { Link, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -68,7 +69,8 @@ export default function RelatorioScreen() {
   };
 
   return (
-    <ScrollView style={{ backgroundColor: '#fff' }}>
+    <ScrollView style={{ backgroundColor: '#fff' }} role="main">
+      <Head><title>Relatório · Paraty sem luz</title></Head>
       <View style={styles.faixa}>
         <View style={styles.miolo}>
           <Text style={styles.sobre}>
