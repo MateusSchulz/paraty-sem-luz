@@ -1,4 +1,5 @@
 \set ON_ERROR_STOP 1
+set search_path = paraty, public, extensions;
 insert into bairros (slug,nome,zona,geom) values
  ('a','A','rural', st_multi(st_makeenvelope(-44.8,-23.3,-44.7,-23.2,4326))),
  ('b','B','rural', st_multi(st_makeenvelope(-44.7,-23.3,-44.6,-23.2,4326))),
@@ -26,8 +27,10 @@ insert into relato_localizacoes(relato_id,ponto,precisao_m) values (1, st_setsri
 select st_astext(ponto), dentro_do_bairro from relato_localizacoes;
 -- RLS como anon
 set role anon;
-select count(*) as anon_ve_localizacoes from relato_localizacoes;
-select count(*) as anon_ve_relatos from relatos;
+do $$ begin perform count(*) from relato_localizacoes; raise exception 'FALHOU: anon leu localizacoes';
+exception when insufficient_privilege then raise notice 'anon sem acesso a localizacoes ok'; end $$;
+do $$ begin perform count(*) from relatos; raise exception 'FALHOU: anon leu relatos';
+exception when insufficient_privilege then raise notice 'anon sem acesso a relatos ok'; end $$;
 select * from protocolos_abertos_publico;
 select * from buscar_protocolo('123456');
 reset role;
