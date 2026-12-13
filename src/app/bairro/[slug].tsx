@@ -1,3 +1,4 @@
+import Head from 'expo-router/head';
 import { Link, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -75,7 +76,8 @@ export default function HistoricoBairroScreen() {
     : [];
 
   return (
-    <ScrollView style={{ backgroundColor: '#fff' }} contentContainerStyle={styles.miolo}>
+    <ScrollView style={{ backgroundColor: '#fff' }} contentContainerStyle={styles.miolo} role="main">
+      <Head><title>{`Histórico de ${bairro.nome} · Paraty sem luz`}</title></Head>
       <Text style={styles.sobretitulo}>Histórico · últimos {DIAS} dias</Text>
       <Text style={styles.titulo} accessibilityRole="header">{bairro.nome}</Text>
 
@@ -170,13 +172,13 @@ const styles = StyleSheet.create({
   linha: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   dia: { width: 52, fontSize: 12, color: '#33404D', textTransform: 'capitalize' },
   horas: { flex: 1, flexDirection: 'row', justifyContent: 'space-between' },
-  hora: { fontSize: 10, color: '#7A8794' },
+  hora: { fontSize: 10, color: '#5B6773' },
   faixa: { flex: 1, height: 22, borderRadius: 4, overflow: 'hidden', backgroundColor: SEM_DADOS, position: 'relative' },
   legenda: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   item: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   bolinha: { width: 10, height: 10, borderRadius: 5 },
   textoLegenda: { fontSize: 12, color: '#33404D' },
-  nota: { fontSize: 12, color: '#7A8794' },
+  nota: { fontSize: 12, color: '#5B6773' },
   erro: { color: '#D64545' },
   voltar: { color: '#1F3A5F', fontWeight: '700', fontSize: 15, paddingVertical: 8 },
 });

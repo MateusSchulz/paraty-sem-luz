@@ -1,3 +1,4 @@
+import Head from 'expo-router/head';
 import { Link } from 'expo-router';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
@@ -35,7 +36,8 @@ const SECOES: { titulo: string; texto: string }[] = [
 
 export default function PrivacidadeScreen() {
   return (
-    <ScrollView style={{ backgroundColor: '#fff' }} contentContainerStyle={styles.miolo}>
+    <ScrollView style={{ backgroundColor: '#fff' }} contentContainerStyle={styles.miolo} role="main">
+      <Head><title>Privacidade · Paraty sem luz</title></Head>
       <Text style={styles.titulo} accessibilityRole="header">Privacidade</Text>
       <Text style={styles.intro}>
         O Paraty sem luz é um projeto comunitário e sem fins lucrativos. Coletamos o mínimo para mostrar onde falta luz

@@ -40,3 +40,6 @@ export const LAYOUT_ROTULOS = {
   'text-ignore-placement': true,
 } as const;
 export const PAINT_ROTULOS = { 'text-color': '#1F3A5F', 'text-halo-color': '#ffffff', 'text-halo-width': 1.5 } as const;
+
+/** Versões mais escuras para botões com texto branco (contraste AA). */
+export const CORES_BOTAO = { vermelho: '#B83232', verde: '#1E7A45' } as const;

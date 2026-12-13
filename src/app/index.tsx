@@ -1,3 +1,4 @@
+import Head from 'expo-router/head';
 import * as Location from 'expo-location';
 import { Link } from 'expo-router';
 import { useMemo, useState } from 'react';
@@ -51,7 +52,8 @@ export default function MapaScreen() {
   };
 
   return (
-    <View style={styles.container}>
+    <View style={styles.container} role="main">
+      <Head><title>Paraty sem luz: mapa da falta de luz</title></Head>
       <MapaParaty bairros={geojson} selecionado={selecionado} onSelecionar={setSelecionado} />
 
       <SafeAreaView edges={['top']} style={styles.topo} pointerEvents="box-none">
