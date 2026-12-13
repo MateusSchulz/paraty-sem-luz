@@ -53,3 +53,19 @@ do $$ declare n int; a interval; begin
   if n <> 4 or a <> interval '4 hours' then raise exception 'FALHOU: historico % periodos, amarelo %', n, a; end if;
   raise notice 'historico ok';
 end $$;
+-- confiabilidade: usuário 7 avisa que voltou (bom); usuário 8 some depois que o vizinho 9 diz que voltou (ruim)
+insert into relatos (user_id, bairro_id, status, criado_em) values
+  ('00000000-0000-0000-0000-000000000007', 5, 'sem_luz', now() - interval '10 days'),
+  ('00000000-0000-0000-0000-000000000007', 5, 'voltou',  now() - interval '10 days' + interval '5 hours'),
+  ('00000000-0000-0000-0000-000000000008', 6, 'sem_luz', now() - interval '9 days'),
+  ('00000000-0000-0000-0000-000000000009', 6, 'voltou',  now() - interval '9 days' + interval '10 hours');
+do $$ declare s7 numeric; s8 numeric; a8 int; begin
+  select score into s7 from confiabilidade_usuarios() where user_id = '00000000-0000-0000-0000-000000000007';
+  select score, abandonados into s8, a8 from confiabilidade_usuarios() where user_id = '00000000-0000-0000-0000-000000000008';
+  if not (s7 > 0.5 and s8 < 0.5 and a8 = 1) then raise exception 'FALHOU: confiabilidade s7=% s8=% a8=%', s7, s8, a8; end if;
+  raise notice 'confiabilidade ok (s7=%, s8=%)', s7, s8;
+end $$;
+set role authenticated;
+do $$ begin perform * from confiabilidade_usuarios(); raise exception 'FALHOU: app leu confiabilidade';
+exception when insufficient_privilege then raise notice 'confiabilidade privada ok'; end $$;
+reset role;
