@@ -51,7 +51,7 @@ As migrations ficam em `supabase/migrations`. Para testar a regra das cores num 
 
 ```bash
 createdb paraty
-psql -d paraty -f supabase/tests/stub-auth-local.sql -f supabase/migrations/*.sql
+psql -d paraty -c "create role anon; create role authenticated" -f supabase/tests/stub-auth-local.sql -f supabase/migrations/*.sql
 psql -d paraty -f supabase/tests/cenarios.sql
 ```
 

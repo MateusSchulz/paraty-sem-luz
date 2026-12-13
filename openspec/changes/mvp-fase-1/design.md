@@ -17,7 +17,7 @@ Projeto novo. Mantido por uma pessoa com pouco tempo, então a prioridade é pou
 
 1. **Expo (React Native + Expo Router)**: um código para web e lojas. *Alternativa*: Next.js na web e app nativo depois, o que duplicaria o código.
 2. **Mapa**: `maplibre-gl` na web e `@maplibre/maplibre-react-native` no app, com o mesmo estilo e o mesmo GeoJSON. Componente com arquivos `.web.tsx` e `.native.tsx`. *Alternativa*: Google Maps, que exige chave e cobrança.
-3. **Supabase (Postgres + PostGIS)**: Auth anônima (cumpre `identificacao`), RLS para separar dado público de privado, `pg_cron` para os snapshots. *Alternativa*: Firebase, sem geodados nem SQL para relatórios.
+3. **Supabase (Postgres + PostGIS)** num projeto compartilhado (`mschulz`), com tudo no schema `paraty` e acesso concedido tabela por tabela. Usa Auth anônima (cumpre `identificacao`), RLS para separar dado público de privado, `pg_cron` para os snapshots. *Alternativa*: Firebase, sem geodados nem SQL para relatórios.
 4. **Event sourcing simples**: tabelas `relatos` e `protocolo_eventos` só aceitam INSERT (trigger bloqueia UPDATE/DELETE). O status atual vem de uma função SQL `status_bairros()`. O estado de protocolo vem do último evento.
 5. **Localização em tabela separada** (`relato_localizacoes`) sem nenhuma policy de leitura pública. Coordenada arredondada para 3 casas no INSERT (trigger). Um job mensal apaga coordenadas com mais de 12 meses.
 6. **Bairros**: limites montados a partir do contorno do município (IBGE) e de pontos das comunidades, com polígonos de Voronoi recortados pelo município. É uma aproximação, refinada à mão com moradores. Os limites ficam versionados em `data/bairros.geojson`.
