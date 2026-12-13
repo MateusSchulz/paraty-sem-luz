@@ -15,7 +15,24 @@ export default function RootLayout() {
     const style = document.createElement('style');
     style.textContent = CSS_WEB;
     document.head.appendChild(style);
-    return () => style.remove();
+
+    // App instalável e utilizável com internet ruim (PWA).
+    const base = process.env.EXPO_BASE_URL ?? '';
+    const tags = [
+      Object.assign(document.createElement('link'), { rel: 'manifest', href: `${base}/manifest.webmanifest` }),
+      Object.assign(document.createElement('link'), { rel: 'apple-touch-icon', href: `${base}/icones/apple-touch-icon.png` }),
+      Object.assign(document.createElement('meta'), { name: 'theme-color', content: '#1F3A5F' }),
+      Object.assign(document.createElement('meta'), { name: 'apple-mobile-web-app-capable', content: 'yes' }),
+      Object.assign(document.createElement('meta'), { name: 'apple-mobile-web-app-title', content: 'Sem luz' }),
+    ];
+    tags.forEach((t) => document.head.appendChild(t));
+    if (!__DEV__ && 'serviceWorker' in navigator) {
+      navigator.serviceWorker.register(`${base}/sw.js`, { scope: `${base}/` }).catch(() => {});
+    }
+    return () => {
+      style.remove();
+      tags.forEach((t) => t.remove());
+    };
   }, []);
 
   return <Stack screenOptions={{ headerShown: false, title: 'Paraty sem luz' }} />;

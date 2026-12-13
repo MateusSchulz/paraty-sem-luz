@@ -15,8 +15,8 @@
 ## 3. Bairros
 
 - [ ] 3.1 Levantar lista de bairros e comunidades com coordenadas e validar com o Schulz
-- [ ] 3.2 Gerar `data/bairros.geojson` (Voronoi recortado pelo município) e verificar visualmente no mapa
-- [ ] 3.3 Script de seed dos bairros no Supabase; verificar contagem de bairros no banco
+- [x] 3.2 Gerar `data/bairros.geojson` (Voronoi recortado pelo município) e verificar visualmente no mapa
+- [x] 3.3 Script de seed dos bairros no Supabase; verificar contagem de bairros no banco
 
 ## 4. App: mapa e relatos
 
@@ -41,6 +41,7 @@
 
 - [x] 7.1 Política de privacidade (LGPD) em `/privacidade`; verificar link no rodapé
 - [ ] 7.2 Deploy na Vercel e DNS `paraty.mschulz.dev`; verificar HTTPS no domínio
+- [x] 7.3 PWA: instalável e abre sem internet (último status salvo); verificar recarregando offline
 
 ## Workflow follow-up
 

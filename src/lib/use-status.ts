@@ -1,10 +1,16 @@
 import { useCallback, useEffect, useState } from 'react';
 
+import { armazenamento } from './armazenamento';
 import { dados } from './dados';
+import { haQuanto } from './tempo';
 import type { StatusBairro } from './tipos';
 
 const INTERVALO_MS = 20_000; // spec: mapa atualizado em até 30 s
+const CHAVE = 'paraty:ultimo-status';
 
+type Salvo = { em: string; lista: StatusBairro[] };
+
+/** Status dos bairros. Sem internet, mostra o último status salvo e avisa a idade dele. */
 export function useStatus() {
   const [status, setStatus] = useState<Map<number, StatusBairro>>(new Map());
   const [erro, setErro] = useState<string | null>(null);
@@ -16,8 +22,15 @@ export function useStatus() {
       setStatus(new Map(lista.map((s) => [s.bairroId, s])));
       setAtualizadoEm(new Date());
       setErro(null);
-    } catch (e) {
-      setErro(e instanceof Error ? e.message : 'Erro ao carregar');
+      armazenamento.gravar(CHAVE, { em: new Date().toISOString(), lista } satisfies Salvo);
+    } catch {
+      const salvo = armazenamento.ler<Salvo>(CHAVE);
+      if (salvo) {
+        setStatus((atual) => (atual.size ? atual : new Map(salvo.lista.map((s) => [s.bairroId, s]))));
+        setErro(`Sem conexão. Mostrando o mapa de ${haQuanto(salvo.em)}.`);
+      } else {
+        setErro('Sem conexão. Tente de novo em instantes.');
+      }
     }
   }, []);
 
